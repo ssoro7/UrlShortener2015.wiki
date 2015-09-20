@@ -7,6 +7,7 @@
 * Create the folder `src\main\java` in your project.
 * Copy the contents of `src\main\java` from `UrlShortener2015.demo` into your project.
 * Rename the package `urlshortener2015.demo` to your color. For example if your project is _BangladeshGreen_ you must rename it to `urlshortener2015.bangladeshgreen`.
+* Update the property `mainClassName` in your `gradle.build`file. For example if your project is _BangladeshGreen_ you must set it to `urlshortener2015.bangladeshgreen.Application`.
 * Test that your program run using command line (`gradle run`) or within eclipse (either as Java application or as Gradle application).
 * Do `$ curl -v -d "url=http://www.unizar.es/" -X POST http://localhost:8080/link` and check that appears a line in the console that contains `u.d.web.UrlShortenerControllerWithLogs`
 
