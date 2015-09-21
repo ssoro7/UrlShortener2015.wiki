@@ -1,15 +1,19 @@
 ## Starting procedure
 
 * First, a folder will be created within this repository for each team with a fancy name (e.g. _BangladeshGreen_)
-* The team leader forks this repository
-* Each team member forks the fork of the respective team leader
-* Import your own fork into eclipse. You must import the common project, the demo project and your project. For example, if your project is _BangladeshGreen_ you must import `UrlShortener2015.common`, `UrlShortener2015.demo` and `UrlShortener2015.bangladeshGreen`. Other projects are optional.
+* The team leader forks this repository and clone it locally. The team leader set as `upstream` repository https://github.com/UNIZAR-30246-WebEngineering/UrlShortener2015.git
+* Import your own fork into eclipse. You must import the _common_ project, the _demo_ project and your project. For example, if your project is _BangladeshGreen_ you must import `UrlShortener2015.common`, `UrlShortener2015.demo` and `UrlShortener2015.bangladeshGreen`. Other projects are optional.
 * Create the folder `src\main\java` in your project.
 * Copy the contents of `src\main\java` from `UrlShortener2015.demo` into your project.
 * Rename the package `urlshortener2015.demo` to your color. For example if your project is _BangladeshGreen_ you must rename it to `urlshortener2015.bangladeshgreen`.
-* Update the property `mainClassName` in your `gradle.build`file. For example if your project is _BangladeshGreen_ you must set it to `urlshortener2015.bangladeshgreen.Application`.
+* Update the property `mainClassName` in your `gradle.build` file. For example if your project is _BangladeshGreen_ you must set it to `urlshortener2015.bangladeshgreen.Application`.
+* Update the `README.md` file in your project folder (e.g. `BangladeshGreen\README.md`) so the _Travis-CI_ status points to `https://travis-ci.org/$TEAM_LEADER_ACCOUNT/UrlShortener2015`. Do not modify the `README.md` file in the root folder!
 * Test that your program run using command line (`gradle run`) or within eclipse (either as Java application or as Gradle application).
 * Do `$ curl -v -d "url=http://www.unizar.es/" -X POST http://localhost:8080/link` and check that appears a line in the console that contains `u.d.web.UrlShortenerControllerWithLogs`
+* The team leader enables _Travis-CI_ to monitor commits in `https://travis-ci.org/$TEAM_LEADER_ACCOUNT/UrlShortener2015`
+* The team leader do the first __push__ to the repository. 
+* Next, each team member forks the fork of the respective team leader and clone its locally.
+* Each team member must set as `upstream` repository the repository of the team leader (i.e. `https://github.com/$TEAM_LEADER_ACCOUNT/UrlShortener2015.git`).
 
 Now you can start to add new functionality to your project.
 
