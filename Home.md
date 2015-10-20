@@ -17,6 +17,31 @@
 
 Now you can start to add new functionality to your project.
 
+## Testing your code
+
+If your want to test code using the command line (e.g. the _demo_ project), proceed as follows:
+
+```bash
+$> cd demo
+$> gradle check
+:common:compileJava
+:common:processResources UP-TO-DATE
+:common:classes
+:common:jar
+:demo:compileJava
+:demo:processResources
+:demo:classes
+:demo:compileTestJava
+:demo:processTestResources UP-TO-DATE
+:demo:testClasses
+:demo:test
+:demo:check
+
+BUILD SUCCESSFUL
+
+Total time: 9.364 secs
+```    
+
 ## Push & Pull
 
 * Each team member should work in its local repository.
