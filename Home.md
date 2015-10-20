@@ -2,7 +2,7 @@
 
 * First, a folder will be created within this repository for each team with a fancy name (e.g. _BangladeshGreen_)
 * The team leader forks this repository and clone it locally. The team leader set as `upstream` repository https://github.com/UNIZAR-30246-WebEngineering/UrlShortener2015.git
-* Import your own fork into eclipse. You must import the _common_ project, the _demo_ project and your project. For example, if your project is _BangladeshGreen_ you must import `UrlShortener2015.common`, `UrlShortener2015.demo` and `UrlShortener2015.bangladeshGreen`. Other projects are optional.
+* Import your own fork into eclipse. You must import the _common_ project, the _demo_ project and your project. For example, if your project is _BangladeshGreen_ you must import `UrlShortener2015.common`, `UrlShortener2015.demo` and `UrlShortener2015.BangladeshGreen`. Other projects are optional.
 * Create the folder `src\main\java` in your project.
 * Copy the contents of `src\main\java` from `UrlShortener2015.demo` into your project.
 * Rename the package `urlshortener2015.demo` to your color. For example if your project is _BangladeshGreen_ you must rename it to `urlshortener2015.bangladeshgreen`.
