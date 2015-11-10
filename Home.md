@@ -5,6 +5,8 @@
 * Import your own fork into eclipse. You must import the _common_ project, the _demo_ project and your project. For example, if your project is _BangladeshGreen_ you must import `UrlShortener2015.common`, `UrlShortener2015.demo` and `UrlShortener2015.BangladeshGreen`. Other projects are optional.
 * Create the folder `src\main\java` in your project.
 * Copy the contents of `src\main\java` from `UrlShortener2015.demo` into your project.
+* Create the folder `src\main\resources` in your project.
+* Copy the contents of `src\main\resources` from `UrlShortener2015.demo` into your project.
 * Rename the package `urlshortener2015.demo` to your color. For example if your project is _BangladeshGreen_ you must rename it to `urlshortener2015.bangladeshgreen`.
 * Copy the file `gradle.build` from `UrlShortener2015.demo` into your project and update the property `mainClassName` in your pgradle.build` file. For example if your project is _BangladeshGreen_ you must set it to `urlshortener2015.bangladeshgreen.Application`.
 * Create the `README.md` file in your project folder (e.g. `BangladeshGreen\README.md`) so the Travis-CI status points to `https://travis-ci.org/$TEAM_LEADER_ACCOUNT/UrlShortener2015`. Do not modify the `README.md` file in the root folder!
