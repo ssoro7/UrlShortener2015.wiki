@@ -11,7 +11,7 @@
 * Copy the file `gradle.build` from `UrlShortener2015.demo` into your project and update the property `mainClassName` in your pgradle.build` file. For example if your project is _BangladeshGreen_ you must set it to `urlshortener2015.bangladeshgreen.Application`.
 * Create the `README.md` file in your project folder (e.g. `BangladeshGreen\README.md`) so the Travis-CI status points to `https://travis-ci.org/$TEAM_LEADER_ACCOUNT/UrlShortener2015`. Do not modify the `README.md` file in the root folder!
 * Test that your program run using command line (`gradle run`) or within eclipse (either as Java application or as Gradle application).
-* Do `$ curl -v -d "url=http://www.unizar.es/" -X POST http://localhost:8080/link` and check that appears a line in the console that contains `u.d.web.UrlShortenerControllerWithLogs`
+* Do `$ curl -v -d "url=http://www.unizar.es/" -X POST http://localhost:8080/link` and check that appears a line in the console that contains `u.b.web.UrlShortenerControllerWithLogs`
 * The team leader enables _Travis-CI_ to monitor commits in `https://travis-ci.org/$TEAM_LEADER_ACCOUNT/UrlShortener2015`
 * The team leader do the first __push__ to the repository. 
 * Next, each team member forks the fork of the respective team leader and clone its locally.
