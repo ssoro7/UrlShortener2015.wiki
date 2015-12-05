@@ -7,7 +7,22 @@ TODO
 
 ## LoginControllerTest
 
-TODO
+User | Password | Expected result
+------------- | -------------| -------------
+CORRECT | CORRECT | 200 OK, token supplied
+CORRECT | NOT CORRECT | 401 unauthorized, "Wrong user or pass" message
+NOT CORRECT | - | 401 unauthorized, "Wrong user or pass" message
+EMPTY | EMPTY | 401 unauthorized, "Empty fields" message
+
+## WebTokenFilterTest
+
+Token supplied | Well formed | Valid (Not expired) | Well signed | Expected result
+------------- | -------------| -------------| -------------| -------------
+YES|YES|YES|YES| 200X operation done
+YES|YES|YES|NO|401 Unauthorized, bad formed message
+YES|YES|NO|-|401 Unautorhized, expired message
+YES|NO|-|-|401 Unauthorized, bad formed message
+NO|-|-|-|401 Unauthorized, no token message
 
 ## UrlShortenerControllerTest
 
