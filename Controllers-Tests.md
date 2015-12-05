@@ -27,18 +27,6 @@ NO|-|-|-|401 Unauthorized, no token message
 ## UrlShortenerControllerTest
 
 
-### Redirect
-
-Key exists  | Is private | Token supplied | Token correct | Expected result
-------------- | -------------| -------------| -------------| -------------
-NO|-|-|-| Error 404
-YES|NO|-|-| Redirects successfully
-YES|YES|NO|-| Error 401
-YES|YES|YES|NO| Error 401
-YES|YES|YES|YES| Redirects successfully
-
-
-### Shortener
 
 Is private | URL OK | Web alive | Other | Expected result
 ------------- | -------------| -------------| ------------- | -------------
@@ -50,4 +38,16 @@ YES|YES|YES|-| 200 OK and created
 NO|YES|YES|Same link created with two different users | 200 OK, different hashes
 BOTH|YES|YES|Same link, public and private | 200 OK, different hashes
 
+## RedirectController
+
+
+### Redirect
+
+Key exists  | Is private | Token supplied | Token correct | Expected result
+------------- | -------------| -------------| -------------| -------------
+NO|-|-|-| Error 404
+YES|NO|-|-| Redirects successfully
+YES|YES|NO|-| Error 401
+YES|YES|YES|NO| Error 401
+YES|YES|YES|YES| Redirects successfully
 
