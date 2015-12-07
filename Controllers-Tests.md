@@ -3,7 +3,17 @@ In this page we describe the tests made on the controllers.
 
 ## UserControllerTest
 
-TODO
+User | E-mail | Password | RealName | Expected result
+------------- | ------------- | ------------- | ------------- | -------------
+CORRECT | CORRECT | CORRECT | CORRECT | 201 Created 
+EXISTING | CORRECT | CORRECT | CORRECT | 409 Conflict
+CORRECT | EXISTING | CORRECT | CORRECT | 409 Conflict
+EMPTY | CORRECT | CORRECT | CORRECT | 400 Bad Request
+CORRECT | EMPTY | CORRECT | CORRECT | 400 Bad Request
+CORRECT | CORRECT | EMPTY | CORRECT | 400 Bad Request
+NULL | CORRECT | CORRECT | CORRECT | 400 Bad Request
+CORRECT | NULL | CORRECT | CORRECT | 400 Bad Request
+CORRECT | CORRECT | NULL | CORRECT | 400 Bad Request
 
 ## LoginControllerTest
 
