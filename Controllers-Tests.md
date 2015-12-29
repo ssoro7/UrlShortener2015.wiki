@@ -6,6 +6,7 @@ TODO
 
 ## UserControllerTest
 
+### Registration
 User | E-mail | Password | RealName* | Expected result
 ------------- | ------------- | ------------- | ------------- | -------------
 CORRECT | CORRECT | CORRECT | CORRECT | 201 Created 
@@ -17,6 +18,17 @@ CORRECT | CORRECT | EMPTY | - | 400 Bad Request
 NULL | CORRECT | CORRECT | - | 400 Bad Request
 CORRECT | NULL | CORRECT | - | 400 Bad Request
 CORRECT | CORRECT | NULL | - | 400 Bad Request
+
+### Delete, update and list
+Operation | User rol | Other | Expected result
+------------- | ------------- | ------------- | ------------- 
+View user details | user | Same user than profile | 200 OK
+View user details | user | Different user than profile | 401 Forbidden
+Edit user details | user | Same user than profile | 200 OK, only password and real name edited
+Edit user details | user | Different user than profile | 401 Forbidden
+Edit user details | admin | Administrator | 200 OK, change everything except username
+Delete user | user | Same user than the one being deleted | 200 OK
+Delete user | user | Different user | 401 Forbidden
 
 *RealName is not a required field for user register.
 
@@ -43,26 +55,31 @@ NO|-|-|-|401 Unauthorized, no token message
 
 
 
-Is private | URL OK | Web alive | Other | Expected result
-------------- | -------------| -------------| ------------- | -------------
-NO|NO|-|-|400 Bad Request
-NO|YES|NO|-| 400 Bad Request
-NO|YES|YES| -| 200 OK and created
-YES|YES|YES|-| 200 OK and created
--|YES|YES|Repository fails|400 Bad request
-NO|YES|YES|Same link created with two different users | 200 OK, different hashes
-BOTH|YES|YES|Same link, public and private | 200 OK, different hashes
-
+Is private | URL OK | Web alive | Expiration | User List |  Other | Expected result
+------------- | -------------| -------------| ------------- | ------------- |------------- | -------------
+NO|NO|-|NO|NO|-|400 Bad Request
+NO|YES|NO|NO|NO|-| 400 Bad Request
+NO|YES|YES|NO|NO|-| 200 OK and created
+YES|YES|YES|NO|NO|-| 200 OK and created
+-|YES|YES|NO|NO|Repository fails|400 Bad request
+NO|YES|YES|NO|NO|Same link created with two different users | 200 OK, different hashes
+BOTH|YES|YES|NO|NO|Same link, public and private | 200 OK, different hashes
+YES|YES|YES|YES|NO|-| 200 OK and created
+YES|YES|YES|NO|YES|-| 200 OK and created
 ## RedirectController
 
 
 ### Redirect
 
-Key exists  | Is private | Token supplied | Token correct | Expected result
-------------- | -------------| -------------| -------------| -------------
-NO|-|-|-| Error 404
-YES|NO|-|-| Redirects successfully
-YES|YES|NO|-| Error 401
-YES|YES|YES|NO| Error 401
-YES|YES|YES|YES| Redirects successfully
+Key exists  | Is private | Token supplied | Token correct | Expiration date set | Expired|  Expected result
+------------- | -------------| -------------| -------------| -------------| -------------| -------------
+NO|-|-|-|NO|NO|Error 404
+YES|NO|-|-|NO|NO| Redirects successfully
+YES|YES|NO|-|NO|NO| Error 401
+YES|YES|YES|NO|NO|NO| Error 401
+YES|YES|YES|YES|NO|NO| Redirects successfully
+YES|NO|-|-|YES|NO| Redirects successfully
+YES|NO|-|-|YES|YES| 410 Gone
+
+
 
